@@ -1,31 +1,49 @@
 CC      = gcc
-CFLAGS  =-Wall -Wextra -fstrict-aliasing -std=c99 -O2 -MD -MP
+
+CPPFLAGS=
+CFLAGS  =-Wall -Wextra -fstrict-aliasing -std=c11 -O2 -g3 -MD -MP
 LDFLAGS =
+LDLIBS  =
 
-APP     = test.out
+OBJ     =\
+		cc_atom.o \
+		cc_atom_scatter.o \
+		cc_except.o \
+		cc_assert.o \
+		cc_memory.o \
+		cc_memchk.o \
+		cc_allocator.o \
 
-OBJ     = tst_cc_atom.o cc_atom.o cc_atom_scatter.o 	\
-		  tst_cc_except.o cc_except.o cc_assert.o		\
-		  tst_cc_memory.o cc_memory.o                   \
+TST   	=\
+		tst_cc_atom.o \
+		tst_cc_except.o \
+		tst_cc_memory.o \
+		tst_cc_memchk.o \
+		tst_cc_allocator.o \
 
-$(APP): $(OBJ)
-	$(CC) $(LDFLAGS) $(OBJ) -o $(APP)
+TESTS  	=$(TST:.o=.out)
 
--include $(OBJ:.o=.d)
+.PHONY: all test clean
+
+all: test
+
+test: $(TESTS)
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
-clean:
-	rm -f $(OBJ) $(OBJ:.o=.d) $(APP) *.out
+tst_%.out: tst_%.o $(OBJ)
+	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
 
 cc_atom_scatter.o:
 	./config.sh
 
-test:$(OBJ)
-	$(CC) tst_cc_atom.o   cc_atom.o   cc_atom_scatter.o         -o tst_cc_atom
-	$(CC) tst_cc_except.o cc_except.o cc_assert.o               -o tst_cc_except
-	$(CC) tst_cc_memory.o cc_memory.o cc_assert.o cc_except.o   -o tst_cc_memory
-	./tst_cc_atom.out
-	./tst_cc_except.out
-	./tst_cc_memory.out
+DEPS = $(OBJ:.o=.d) $(TST:.o=.d)
+
+-include $(DEPS)
+
+clean:
+	rm -f $(OBJ) $(TST) $(DEPS) *.out
+
+gdb:
+	gdb -x .gdbinit --args ./tst_cc_allocator.out

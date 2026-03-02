@@ -6,6 +6,7 @@
 #include "cc_except.h"
 
 extern const Except_T Mem_Failed;
+extern const Except_T Mem_Input;
 
 extern void *Mem_alloc(long nbytes, const char * file, int line);
 extern void *Mem_calloc(long count, long nbytes, const char * file, int line);
