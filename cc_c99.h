@@ -9,5 +9,8 @@
 #include <stdint.h>
 #include <stdalign.h>
 #include <stdbool.h>
+#include <limits.h>
+#include <assert.h>
+#include <stddef.h>
 
 #endif

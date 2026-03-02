@@ -1,12 +1,5 @@
-#include <limits.h>
-#include <stdio.h>
-#include <string.h>
-#include <limits.h>
-#include <assert.h>
-
 #include "cc_c99.h"
 #include "cc_atom.h"
-
 
 /* ------------------------------------------------------------ */
 
