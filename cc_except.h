@@ -26,6 +26,7 @@ extern const Except_T Assert_Failed;
 void Except_raise(const T * e, const char * filename, int line );
 
 #define RAISE(e) Except_raise(&(e), __FILE__, __LINE__)
+#define RAISE_ASSERT(cond,e) if(!(cond)) RAISE(e)
 #define RERAISE Except_raise(Except_frame.exception, Except_frame.file, Except_frame.line)
 #define RETURN switch( Except_stack = Except_stack->prev, 0 ) default: return
 #define TRY do { \
